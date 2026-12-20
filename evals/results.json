@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "num_samples": 5,
+    "tool_accuracy_pct": 80.0,
+    "groundedness_rate_pct": 80.0,
+    "schema_compliance_pct": 100.0,
+    "avg_latency_s": 35.75
+  },
+  "rows": [
+    {
+      "id": 128,
+      "intent": "general",
+      "tools_used": "",
+      "tool_ok": false,
+      "grounded": false,
+      "schema_ok": true,
+      "hitl_paused": false,
+      "retries": 2,
+      "latency_s": 34.08
+    },
+    {
+      "id": 129,
+      "intent": "policy",
+      "tools_used": "search_policy",
+      "tool_ok": true,
+      "grounded": true,
+      "schema_ok": true,
+      "hitl_paused": false,
+      "retries": 0,
+      "latency_s": 47.0
+    },
+    {
+      "id": 130,
+      "intent": "cancellation",
+      "tools_used": "search_policy",
+      "tool_ok": true,
+      "grounded": true,
+      "schema_ok": true,
+      "hitl_paused": false,
+      "retries": 0,
+      "latency_s": 36.68
+    },
+    {
+      "id": 131,
+      "intent": "general",
+      "tools_used": "search_policy",
+      "tool_ok": true,
+      "grounded": true,
+      "schema_ok": true,
+      "hitl_paused": false,
+      "retries": 0,
+      "latency_s": 33.89
+    },
+    {
+      "id": 132,
+      "intent": "general",
+      "tools_used": "search_policy",
+      "tool_ok": true,
+      "grounded": true,
+      "schema_ok": true,
+      "hitl_paused": false,
+      "retries": 0,
+      "latency_s": 27.1
+    }
+  ]
+}
