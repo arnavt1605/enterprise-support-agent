@@ -289,10 +289,12 @@ def route_after_grader(state: AgentState) -> str:
 
 
 def route_after_approval_check(state: AgentState) -> str:
+    if not state.get("is_grounded", False):
+        return "format_node"
     if state.get("requires_human_approval"):
         return "execute_refund_node"
     if state.get("needs_refund_action") and state.get("order_id") and "ORDER_NOT_FOUND" not in state.get("order_info", ""):
-        return "execute_refund_node"
+        return "auto_refund_node"
     return "format_node"
 
 
@@ -307,6 +309,7 @@ def build_graph():
     builder.add_node("hallucination_grader_node", hallucination_grader_node)
     builder.add_node("approval_check_node", approval_check_node)
     builder.add_node("execute_refund_node", execute_refund_node)
+    builder.add_node("auto_refund_node", execute_refund_node)
     builder.add_node("format_node", format_node)
     builder.add_node("fallback_node", fallback_node)
 
@@ -318,6 +321,7 @@ def build_graph():
     builder.add_conditional_edges("approval_check_node", route_after_approval_check)
 
     builder.add_edge("execute_refund_node", END)
+    builder.add_edge("auto_refund_node", END)
     builder.add_edge("format_node", END)
     builder.add_edge("fallback_node", END)
 

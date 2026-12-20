@@ -2,7 +2,7 @@ import json
 import os
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 
 TRAIN_PATH = os.path.join("data", "train.jsonl")
 CHROMA_DIR = os.path.join("data", "chroma_db")
@@ -40,12 +40,13 @@ def build_vector_store() -> Chroma:
             )
 
     embeddings = get_embeddings()
-    vectorstore = Chroma.from_documents(
-        documents=docs,
-        embedding=embeddings,
+    vectorstore = Chroma(
         persist_directory=CHROMA_DIR,
+        embedding_function=embeddings,
         collection_name="enterprise_policies",
     )
+    vectorstore.reset_collection()
+    vectorstore.add_documents(docs)
     print(f"Indexed {len(docs)} unique policy documents into {CHROMA_DIR}")
     return vectorstore
 
